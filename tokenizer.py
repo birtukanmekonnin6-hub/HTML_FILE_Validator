@@ -46,14 +46,14 @@ class Tokenizer:
                     token_line = self.line
 
                     end = self.source.find(">", self.position)
-
-                    if end == -1:
+                    next_tag = self.source.find("<", self.position + 9)
+                    if end == -1 or (next_tag != -1 and next_tag < end):
                         raise ValueError(f"Unfinished DOCTYPE at line {token_line}")
             
 
                     content = self.source[start:end + 1]
                     if content.strip().lower()!="<!doctype html>":
-                        raise ValueError(f"INvalid DOCTYPE at line {token_line}")
+                        raise ValueError(f"Invalid DOCTYPE at line {token_line}")
                     self.line += content.count("\n")
 
                     token = Token("DOCTYPE", content, token_line)
@@ -101,7 +101,7 @@ class Tokenizer:
                 self.position += 1
 
             else:
-                # Recognize text
+                
                 start = self.position
                 token_line = self.line
 
